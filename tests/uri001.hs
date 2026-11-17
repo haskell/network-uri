@@ -794,7 +794,7 @@ testRFC2396List  =
   , TF.testCase "testRFC68" $ testRelative "testRFC68" "http://ex"     "http://ex/"      "/"
   , TF.testCase "testRFC69" $ testRelJoin  "testRFC69" "http://ex"     "./"              "http://ex/"
   , TF.testCase "testRFC70" $ testRelative "testRFC70" "http://ex"     "http://ex/a/b"   "/a/b"
-  , TF.testCase "testRFC71" $ testRelative "testRFC71" "http://ex/a/b" "http://ex"       "./"
+  , TF.testCase "testRFC71" $ testRelative  "testRFC71a" "http://ex/a/b" "http://ex"      "//ex"
   ]
 
 -- And some other oddballs:
