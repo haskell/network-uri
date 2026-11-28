@@ -1275,7 +1275,7 @@ relativeFrom uabs base
         , uriPath      = relPathFrom (removeBodyDotSegments $ uriPath uabs)
                                      (removeBodyDotSegments $ uriPath base)
         }
-    | diff uriQuery     uabs base, null (uriQuery uabs) =
+    | diff uriQuery     uabs base && null (uriQuery uabs) =
         -- An empty path would keep the query of base, so give the last
         -- segment of the path (or the authority, if the path is empty).
         if null (uriPath uabs)
