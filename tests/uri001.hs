@@ -702,6 +702,9 @@ testRelative85 = testRelative "testRelative85"
                     "http://ex/x:y?q" "http://ex/x:y" "./x:y"
 testRelative88 = testRelative "testRelative88"
                     "http://ex?q" "http://ex" "//ex"
+-- An empty path can't be written relative to the base path either.
+testRelative89 = testRelative "testRelative89"
+                    "http://ex/a/b" "http://ex" "//ex"
 -- A relative path starting with an empty segment must not become absolute.
 testRelative86 = testRelative "testRelative86"
                     "http://ex/x/index.html" "http://ex/x//y" ".//y"
@@ -827,6 +830,7 @@ testRelativeList  =
   , TF.testCase "testRelative86" testRelative86
   , TF.testCase "testRelative87" testRelative87
   , TF.testCase "testRelative88" testRelative88
+  , TF.testCase "testRelative89" testRelative89
     --
   -- , TF.testCase "testRelative90" testRelative90
   , TF.testCase "testRelative91" testRelative91

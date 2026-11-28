@@ -1269,6 +1269,11 @@ relativeFrom :: URI -> URI -> URI
 relativeFrom uabs base
     | diff uriScheme    uabs base = uabs
     | diff uriAuthority uabs base = uabs { uriScheme = "" }
+    -- An empty path can't be written as a relative path, so keep the
+    -- authority.
+    | diff uriPath      uabs base && null (uriPath uabs)
+                                  && isJust (uriAuthority uabs)
+                                  = uabs { uriScheme = "" }
     | diff uriPath      uabs base = uabs
         { uriScheme    = ""
         , uriAuthority = Nothing
