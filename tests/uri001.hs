@@ -237,6 +237,9 @@ testURIRef121 = testURIRef AbsId "http://[v9.123.abc;456.def]/"
 testURIRef122 = testEq "v.future authority"
                        (Just (URIAuth "" "[v9.123.abc;456.def]" ":42"))
                        (maybe Nothing uriAuthority . parseURI $ "http://[v9.123.abc;456.def]:42/")
+testURIRef122b = testEq "v.future authority: capitalization"
+                       (Just (URIAuth "" "[V9.123.abc;456.def]" ":42"))
+                       (maybe Nothing uriAuthority . parseURI $ "http://[V9.123.abc;456.def]:42/")
 -- URIs with non-ASCII characters (IRIs), are not supported by Network.URI, but
 -- captured here for possible future reference when IRI support may be added.
 testURIRef123 = testURIRef AbsId "http://example.com/test123/䡥汬漬⁗潲汤/index.html"
@@ -374,6 +377,7 @@ testURIRefList =
     --
   , TF.testCase "testURIRef121" testURIRef121
   , TF.testCase "testURIRef122" testURIRef122
+  , TF.testCase "testURIRef122b" testURIRef122b
     -- IRI test cases not currently supported
   -- , TF.testCase "testURIRef123" testURIRef123
   -- , TF.testCase "testURIRef124" testURIRef124

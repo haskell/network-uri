@@ -576,11 +576,11 @@ ipLiteral =
 
 ipvFuture :: URIParser String
 ipvFuture =
-    do  { _ <- char 'v' <|> char 'V'
+    do  { v <- char 'v' <|> char 'V'
         ; h <- many1 hexDigitChar
         ; _ <- char '.'
         ; a <- many1 (satisfy isIpvFutureChar)
-        ; return $ 'v':(h ++'.':a)
+        ; return $ v:(h ++ '.':a)
         }
 
 isIpvFutureChar :: Char -> Bool
