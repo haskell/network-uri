@@ -129,6 +129,12 @@ testURIRef027 = testURIRef AbsId "http://[2010:836B:4179::836B:4179]"
 testURIRef028 = testURIRef RelRf "//[2010:836B:4179::836B:4179]"
 testURIRef029 = testURIRef InvRf "[2010:836B:4179::836B:4179]"
 testURIRef030 = testURIRef AbsId "http://[fe80::ff:fe00:1%25eth0]"
+-- IPvFuture literals:
+testIPVFuture1 = testURIRef AbsId "http://[v1.a]/"
+testIPVFuture2 = testURIRef AbsId "http://[v1.a:b]/"
+testIPVFuture3 = testURIRef AbsId "http://[v1F.a]/"
+testIPVFuture4 = testURIRef AbsId "http://[V1.a]/"
+
 -- RFC2396 test cases
 testURIRef031 = testURIRef RelRf "./aaa"
 testURIRef032 = testURIRef RelRf "../aaa"
@@ -231,6 +237,9 @@ testURIRef121 = testURIRef AbsId "http://[v9.123.abc;456.def]/"
 testURIRef122 = testEq "v.future authority"
                        (Just (URIAuth "" "[v9.123.abc;456.def]" ":42"))
                        (maybe Nothing uriAuthority . parseURI $ "http://[v9.123.abc;456.def]:42/")
+testURIRef122b = testEq "v.future authority: capitalization"
+                       (Just (URIAuth "" "[V9.123.abc;456.def]" ":42"))
+                       (maybe Nothing uriAuthority . parseURI $ "http://[V9.123.abc;456.def]:42/")
 -- URIs with non-ASCII characters (IRIs), are not supported by Network.URI, but
 -- captured here for possible future reference when IRI support may be added.
 testURIRef123 = testURIRef AbsId "http://example.com/test123/䡥汬漬⁗潲汤/index.html"
@@ -269,6 +278,12 @@ testURIRefList =
   , TF.testCase "testURIRef027" testURIRef027
   , TF.testCase "testURIRef028" testURIRef028
   , TF.testCase "testURIRef029" testURIRef029
+  , TF.testCase "testURIRef030" testURIRef030
+    --
+  , TF.testCase "testIPVFuture1" testIPVFuture1
+  , TF.testCase "testIPVFuture2" testIPVFuture2
+  , TF.testCase "testIPVFuture3" testIPVFuture3
+  , TF.testCase "testIPVFuture4" testIPVFuture4
     --
   , TF.testCase "testURIRef031" testURIRef031
   , TF.testCase "testURIRef032" testURIRef032
@@ -362,6 +377,7 @@ testURIRefList =
     --
   , TF.testCase "testURIRef121" testURIRef121
   , TF.testCase "testURIRef122" testURIRef122
+  , TF.testCase "testURIRef122b" testURIRef122b
     -- IRI test cases not currently supported
   -- , TF.testCase "testURIRef123" testURIRef123
   -- , TF.testCase "testURIRef124" testURIRef124
