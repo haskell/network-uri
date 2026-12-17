@@ -692,129 +692,93 @@ testRFC2396List  =
 
 -- And some other oddballs:
 mailbase = "mailto:local/option@domain.org?notaquery#frag"
-testMail01 = testRelJoin
-            mailbase "more@domain"
-            "mailto:local/more@domain"
-testMail02 = testRelJoin
-            mailbase "#newfrag"
-            "mailto:local/option@domain.org?notaquery#newfrag"
-testMail03 = testRelJoin
-            mailbase "l1/q1@domain"
-            "mailto:local/l1/q1@domain"
-
-testMail11 = testRelJoin
-             "mailto:local1@domain1?query1" "mailto:local2@domain2"
-             "mailto:local2@domain2"
-testMail12 = testRelJoin
-             "mailto:local1@domain1" "mailto:local2@domain2?query2"
-             "mailto:local2@domain2?query2"
-testMail13 = testRelJoin
-             "mailto:local1@domain1?query1" "mailto:local2@domain2?query2"
-             "mailto:local2@domain2?query2"
-testMail14 = testRelJoin
-             "mailto:local@domain?query1" "mailto:local@domain?query2"
-             "mailto:local@domain?query2"
-testMail15 = testRelJoin
-             "mailto:?query1" "mailto:local@domain?query2"
-             "mailto:local@domain?query2"
-testMail16 = testRelJoin
-             "mailto:local@domain?query1" "?query2"
-             "mailto:local@domain?query2"
-testInfo17 = testRelJoin
-             "info:name/1234/../567" "name/9876/../543"
-             "info:name/name/543"
-testInfo18 = testRelJoin
-             "info:/name/1234/../567" "name/9876/../543"
-             "info:/name/name/543"
 
 testOddballSuite = TF.testGroup "Test oddball examples" testOddballList
 testOddballList  =
-  [ TF.testCase "testMail01" testMail01
-  , TF.testCase "testMail02" testMail02
-  , TF.testCase "testMail03" testMail03
-  , TF.testCase "testMail11" testMail11
-  , TF.testCase "testMail12" testMail12
-  , TF.testCase "testMail13" testMail13
-  , TF.testCase "testMail14" testMail14
-  , TF.testCase "testMail15" testMail15
-  , TF.testCase "testMail16" testMail16
-  , TF.testCase "testInfo17" testInfo17
+  [ TF.testCase "testMail01" $ testRelJoin
+      mailbase "more@domain"
+      "mailto:local/more@domain"
+  , TF.testCase "testMail02" $ testRelJoin
+      mailbase "#newfrag"
+      "mailto:local/option@domain.org?notaquery#newfrag"
+  , TF.testCase "testMail03" $ testRelJoin
+      mailbase "l1/q1@domain"
+      "mailto:local/l1/q1@domain"
+  , TF.testCase "testMail11" $ testRelJoin
+      "mailto:local1@domain1?query1" "mailto:local2@domain2"
+      "mailto:local2@domain2"
+  , TF.testCase "testMail12" $ testRelJoin
+      "mailto:local1@domain1" "mailto:local2@domain2?query2"
+      "mailto:local2@domain2?query2"
+  , TF.testCase "testMail13" $ testRelJoin
+      "mailto:local1@domain1?query1" "mailto:local2@domain2?query2"
+      "mailto:local2@domain2?query2"
+  , TF.testCase "testMail14" $ testRelJoin
+      "mailto:local@domain?query1" "mailto:local@domain?query2"
+      "mailto:local@domain?query2"
+  , TF.testCase "testMail15" $ testRelJoin
+      "mailto:?query1" "mailto:local@domain?query2"
+      "mailto:local@domain?query2"
+  , TF.testCase "testMail16" $ testRelJoin
+      "mailto:local@domain?query1" "?query2"
+      "mailto:local@domain?query2"
+  , TF.testCase "testInfo17" $ testRelJoin
+      "info:name/1234/../567" "name/9876/../543"
+      "info:name/name/543"
+  , TF.testCase "testInfo18" $ testRelJoin
+      "info:/name/1234/../567" "name/9876/../543"
+      "info:/name/name/543"
   ]
 
 --  Normalization tests
 
---  Case normalization; cf. RFC2396bis section 6.2.2.1
---  NOTE:  authority case normalization is not performed
-testNormalize01 = "http://EXAMPLE.com/Root/%2A?%2B#%2C" @=?
-                  (normalizeCase "HTTP://EXAMPLE.com/Root/%2a?%2b#%2c")
-
-testNormalize02 :: TF.TestTree
-testNormalize02 = TF.testGroup "testNormalize02"
-  [ TF.testCase "testNormalize02a" (normalizeCase "relative" @=? "relative")
-  , TF.testCase "testNormalize02b" (normalizeCase "foo/bar" @=? "foo/bar")
-  , TF.testCase "testNormalize02c" (normalizeCase "./a:b" @=? "./a:b")
-  ]
-
---  Encoding normalization; cf. RFC2396bis section 6.2.2.2
-testNormalize11 = "HTTP://EXAMPLE.com/Root/~Me/" @=?
-                  normalizeEscape "HTTP://EXAMPLE.com/Root/%7eMe/"
-testNormalize12 = "foo:%40AZ%5b%60az%7b%2f09%3a-._~" @=?
-                  normalizeEscape "foo:%40%41%5a%5b%60%61%7a%7b%2f%30%39%3a%2d%2e%5f%7e"
-testNormalize13 = "foo:%3a%2f%3f%23%5b%5d%40" @=?
-                  normalizeEscape "foo:%3a%2f%3f%23%5b%5d%40"
-
---  Path segment normalization; cf. RFC2396bis section 6.2.2.4
-testNormalize21 = "http://example/c"
-                    @=?
-                    (normalizePathSegments "http://example/a/b/../../c")
-testNormalize22 = "http://example/a/"
-                    @=?
-                    (normalizePathSegments "http://example/a/b/c/../../")
-testNormalize23 = "http://example/a/b/c/"
-                    @=?
-                    (normalizePathSegments "http://example/a/b/c/./")
-testNormalize24 = "http://example/a/b/"
-                    @=?
-                    (normalizePathSegments "http://example/a/b/c/.././")
-testNormalize25 = "http://example/e"
-                    @=?
-                    (normalizePathSegments "http://example/a/b/c/d/../../../../e")
-testNormalize26 = "http://example/e"
-                    @=?
-                    (normalizePathSegments "http://example/a/b/c/d/../.././../../e")
-testNormalize27 = "http://example/e"
-                    @=?
-                    (normalizePathSegments "http://example/a/b/../.././../../e")
-testNormalize28 = "foo:e"
-                    @=?
-                    (normalizePathSegments "foo:a/b/../.././../../e")
-testNormalize29 = "http://example..foo/"
-                    @=?
-                    (normalizePathSegments "http://example..foo/")
-
-testNormalize30 =
-  normalizePathSegments "http://user:pass@example.com/a/../b" @=? "http://user:pass@example.com/b"
-testNormalize31 =
-  normalizePathSegments "http://user:pass@example.com/b" @=? "http://user:pass@example.com/b"
-
-
 testNormalizeSuite = TF.testGroup "testNormalizeSuite"
-  [ TF.testCase "testNormalize01" testNormalize01
-  , testNormalize02
-  , TF.testCase "testNormalize11" testNormalize11
-  , TF.testCase "testNormalize12" testNormalize12
-  , TF.testCase "testNormalize13" testNormalize13
-  , TF.testCase "testNormalize21" testNormalize21
-  , TF.testCase "testNormalize22" testNormalize22
-  , TF.testCase "testNormalize23" testNormalize23
-  , TF.testCase "testNormalize24" testNormalize24
-  , TF.testCase "testNormalize25" testNormalize25
-  , TF.testCase "testNormalize26" testNormalize26
-  , TF.testCase "testNormalize27" testNormalize27
-  , TF.testCase "testNormalize28" testNormalize28
-  , TF.testCase "testNormalize29" testNormalize29
-  , TF.testCase "testNormalize30" testNormalize30
-  , TF.testCase "testNormalize31" testNormalize31
+    --  Case normalization; cf. RFC2396bis section 6.2.2.1
+    --  NOTE:  authority case normalization is not performed
+  [ TF.testCase "testNormalize01" $ "http://EXAMPLE.com/Root/%2A?%2B#%2C" @=?
+      (normalizeCase "HTTP://EXAMPLE.com/Root/%2a?%2b#%2c")
+  , TF.testGroup "testNormalize02"
+      [ TF.testCase "testNormalize02a" (normalizeCase "relative" @=? "relative")
+      , TF.testCase "testNormalize02b" (normalizeCase "foo/bar" @=? "foo/bar")
+      , TF.testCase "testNormalize02c" (normalizeCase "./a:b" @=? "./a:b")
+      ]
+    --  Encoding normalization; cf. RFC2396bis section 6.2.2.2
+  , TF.testCase "testNormalize11" $ "HTTP://EXAMPLE.com/Root/~Me/" @=?
+      normalizeEscape "HTTP://EXAMPLE.com/Root/%7eMe/"
+  , TF.testCase "testNormalize12" $ "foo:%40AZ%5b%60az%7b%2f09%3a-._~" @=?
+      normalizeEscape "foo:%40%41%5a%5b%60%61%7a%7b%2f%30%39%3a%2d%2e%5f%7e"
+  , TF.testCase "testNormalize13" $ "foo:%3a%2f%3f%23%5b%5d%40" @=?
+      normalizeEscape "foo:%3a%2f%3f%23%5b%5d%40"
+    --  Path segment normalization; cf. RFC2396bis section 6.2.2.4
+  , TF.testCase "testNormalize21" $ "http://example/c"
+      @=?
+      (normalizePathSegments "http://example/a/b/../../c")
+  , TF.testCase "testNormalize22" $ "http://example/a/"
+      @=?
+      (normalizePathSegments "http://example/a/b/c/../../")
+  , TF.testCase "testNormalize23" $ "http://example/a/b/c/"
+      @=?
+      (normalizePathSegments "http://example/a/b/c/./")
+  , TF.testCase "testNormalize24" $ "http://example/a/b/"
+      @=?
+      (normalizePathSegments "http://example/a/b/c/.././")
+  , TF.testCase "testNormalize25" $ "http://example/e"
+      @=?
+      (normalizePathSegments "http://example/a/b/c/d/../../../../e")
+  , TF.testCase "testNormalize26" $ "http://example/e"
+      @=?
+      (normalizePathSegments "http://example/a/b/c/d/../.././../../e")
+  , TF.testCase "testNormalize27" $ "http://example/e"
+      @=?
+      (normalizePathSegments "http://example/a/b/../.././../../e")
+  , TF.testCase "testNormalize28" $ "foo:e"
+      @=?
+      (normalizePathSegments "foo:a/b/../.././../../e")
+  , TF.testCase "testNormalize29" $ "http://example..foo/"
+      @=?
+      (normalizePathSegments "http://example..foo/")
+  , TF.testCase "testNormalize30" $ normalizePathSegments "http://user:pass@example.com/a/../b" @=? "http://user:pass@example.com/b"
+  , TF.testCase "testNormalize31" $ normalizePathSegments "http://user:pass@example.com/b" @=? "http://user:pass@example.com/b"
   ]
 
 -- URI formatting (show) tests
