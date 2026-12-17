@@ -1027,14 +1027,10 @@ testRectify = TF.testGroup "testRectify"
   ]
 
 #if __GLASGOW_HASKELL__ >= 760
-testReadUri = True @=? (isJust (readMaybe "http://a.b" :: Maybe URI))
-testReadBadUri = True @=? (isNothing (readMaybe "baduri" :: Maybe URI))
-testReadRoundtrip = "http://a.b" @=? (show (read "http://a.b" :: URI))
-
 testRead = TF.testGroup "testRead" [
-  TF.testCase "testReadUri" testReadUri
-  , TF.testCase "testReadRoundtrip" testReadRoundtrip
-  , TF.testCase "testReadBadUri" testReadBadUri
+  TF.testCase "testReadUri" $ True @=? (isJust (readMaybe "http://a.b" :: Maybe URI))
+  , TF.testCase "testReadRoundtrip" $ True @=? (isNothing (readMaybe "baduri" :: Maybe URI))
+  , TF.testCase "testReadBadUri" $ "http://a.b" @=? (show (read "http://a.b" :: URI))
   ]
 #endif
 
