@@ -60,17 +60,13 @@ import Text.Read (readMaybe)
 #endif
 
 data URIType = AbsId    -- URI form (absolute, no fragment)
-             | AbsRf    -- Absolute URI reference
+             | AbsRf    -- Absolute URI reference (tested as a URI reference that is NOT
+                        -- an absolute-without-fragment and not a relative reference)
              | RelRf    -- Relative URI reference
              | InvRf    -- Invalid URI reference
 isValidT :: URIType -> Bool
 isValidT InvRf = False
 isValidT _     = True
-
-isAbsRfT :: URIType -> Bool
-isAbsRfT AbsId = True
-isAbsRfT AbsRf = True
-isAbsRfT _     = False
 
 isRelRfT :: URIType -> Bool
 isRelRfT RelRf = True
@@ -80,14 +76,11 @@ isAbsIdT :: URIType -> Bool
 isAbsIdT AbsId = True
 isAbsIdT _     = False
 
-testEq :: (Eq a, Show a) => String -> a -> a -> TF.Assertion
-testEq lab a1 a2 = TF.assertEqual lab a1 a2
-
 testURIRef :: URIType -> String -> TF.Assertion
 testURIRef t u = sequence_
-  [ testEq ("test_isURIReference:"++u) (isValidT t) (isURIReference u)
-  , testEq ("test_isRelativeReference:"++u)  (isRelRfT t) (isRelativeReference  u)
-  , testEq ("test_isAbsoluteURI:"++u)  (isAbsIdT t) (isAbsoluteURI  u)
+  [ TF.assertEqual ("test_isURIReference:"++u) (isValidT t) (isURIReference u)
+  , TF.assertEqual ("test_isRelativeReference:"++u)  (isRelRfT t) (isRelativeReference  u)
+  , TF.assertEqual ("test_isAbsoluteURI:"++u)  (isAbsIdT t) (isAbsoluteURI  u)
   ]
 
 testURIRefComponents :: Maybe URI -> String -> TF.Assertion
@@ -221,6 +214,7 @@ testURIRefList =
   , TF.testCase "testURIRef107" $ testURIRef InvRf "http://example.org/abc#[2010:836B:4179::836B:4179]"
   , TF.testCase "testURIRef108" $ testURIRef InvRf "http://example.org/xxx/[qwerty]#a[b]"
     -- Random other things that crop up
+    -- Note: Andr&#567; not treated as an entity reference; the hash makes a fragment.
   , TF.testCase "testURIRef111" $ testURIRef AbsRf "http://example/Andr&#567;"
   , TF.testCase "testURIRef112" $ testURIRef AbsId "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/"
   , TF.testCase "testURIRef113" $ testURIRef AbsId "http://46229EFFE16A9BD60B9F1BE88B2DB047ADDED785/demo.mp3"
