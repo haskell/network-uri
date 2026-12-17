@@ -900,61 +900,36 @@ testNormalizeURIString = TF.testGroup "testNormalizeURIString"
 
 trbase = fromJust $ parseURIReference "http://bar.org/"
 
-testRelativeTo01 =
-    "http://bar.org/foo" @=?
-    (show $
-      fromJust (parseURIReference "foo") `relativeTo` trbase)
-
-testRelativeTo02 =
-    "http:foo" @=?
-    (show $
-      fromJust (parseURIReference "http:foo") `relativeTo` trbase)
-
-testRelativeTo03 =
-    "http://bar.org/foo" @=?
-    (show $
-      fromJust (parseURIReference "http:foo") `nonStrictRelativeTo` trbase)
-
 testRelativeTo = TF.testGroup "testRelativeTo"
-  [ TF.testCase "testRelativeTo01" testRelativeTo01
-  , TF.testCase "testRelativeTo02" testRelativeTo02
-  , TF.testCase "testRelativeTo03" testRelativeTo03
+  [ TF.testCase "testRelativeTo01" $ "http://bar.org/foo" @=?
+      (show $
+        fromJust (parseURIReference "foo") `relativeTo` trbase)
+  , TF.testCase "testRelativeTo02" $ "http:foo" @=?
+      (show $
+        fromJust (parseURIReference "http:foo") `relativeTo` trbase)
+  , TF.testCase "testRelativeTo03" $ "http://bar.org/foo" @=?
+      (show $
+        fromJust (parseURIReference "http:foo") `nonStrictRelativeTo` trbase)
   ]
 
 -- Test alternative parsing functions
-testAltFn01 = "Just http://a.b/c#f" @=? (show . parseURI $ "http://a.b/c#f")
-testAltFn02 = "Just http://a.b/c#f" @=? (show . parseURIReference $ "http://a.b/c#f")
-testAltFn03 = "Just c/d#f" @=? (show . parseRelativeReference $ "c/d#f")
-testAltFn04 = "Nothing" @=? (show . parseRelativeReference $ "http://a.b/c#f")
-testAltFn05 = "Just http://a.b/c" @=? (show . parseAbsoluteURI $ "http://a.b/c")
-testAltFn06 = "Nothing" @=? (show . parseAbsoluteURI $ "http://a.b/c#f")
-testAltFn07 = "Nothing" @=? (show . parseAbsoluteURI $ "c/d")
-testAltFn08 = "Just http://a.b/c" @=? (show . parseAbsoluteURI $ "http://a.b/c")
-
-testAltFn11 = True  @=? isURI "http://a.b/c#f"
-testAltFn12 = True  @=? isURIReference "http://a.b/c#f"
-testAltFn13 = True  @=? isRelativeReference "c/d#f"
-testAltFn14 = False @=? isRelativeReference "http://a.b/c#f"
-testAltFn15 = True  @=? isAbsoluteURI "http://a.b/c"
-testAltFn16 = False @=? isAbsoluteURI "http://a.b/c#f"
-testAltFn17 = False @=? isAbsoluteURI "c/d"
 
 testAltFn = TF.testGroup "testAltFn"
-  [ TF.testCase "testAltFn01" testAltFn01
-  , TF.testCase "testAltFn02" testAltFn02
-  , TF.testCase "testAltFn03" testAltFn03
-  , TF.testCase "testAltFn04" testAltFn04
-  , TF.testCase "testAltFn05" testAltFn05
-  , TF.testCase "testAltFn06" testAltFn06
-  , TF.testCase "testAltFn07" testAltFn07
-  , TF.testCase "testAltFn08" testAltFn08
-  , TF.testCase "testAltFn11" testAltFn11
-  , TF.testCase "testAltFn12" testAltFn12
-  , TF.testCase "testAltFn13" testAltFn13
-  , TF.testCase "testAltFn14" testAltFn14
-  , TF.testCase "testAltFn15" testAltFn15
-  , TF.testCase "testAltFn16" testAltFn16
-  , TF.testCase "testAltFn17" testAltFn17
+  [ TF.testCase "testAltFn01" $ "Just http://a.b/c#f" @=? (show . parseURI $ "http://a.b/c#f")
+  , TF.testCase "testAltFn02" $ "Just http://a.b/c#f" @=? (show . parseURIReference $ "http://a.b/c#f")
+  , TF.testCase "testAltFn03" $ "Just c/d#f" @=? (show . parseRelativeReference $ "c/d#f")
+  , TF.testCase "testAltFn04" $ "Nothing" @=? (show . parseRelativeReference $ "http://a.b/c#f")
+  , TF.testCase "testAltFn05" $ "Just http://a.b/c" @=? (show . parseAbsoluteURI $ "http://a.b/c")
+  , TF.testCase "testAltFn06" $ "Nothing" @=? (show . parseAbsoluteURI $ "http://a.b/c#f")
+  , TF.testCase "testAltFn07" $ "Nothing" @=? (show . parseAbsoluteURI $ "c/d")
+  , TF.testCase "testAltFn08" $ "Just http://a.b/c" @=? (show . parseAbsoluteURI $ "http://a.b/c")
+  , TF.testCase "testAltFn11" $ True  @=? isURI "http://a.b/c#f"
+  , TF.testCase "testAltFn12" $ True  @=? isURIReference "http://a.b/c#f"
+  , TF.testCase "testAltFn13" $ True  @=? isRelativeReference "c/d#f"
+  , TF.testCase "testAltFn14" $ False @=? isRelativeReference "http://a.b/c#f"
+  , TF.testCase "testAltFn15" $ True  @=? isAbsoluteURI "http://a.b/c"
+  , TF.testCase "testAltFn16" $ False @=? isAbsoluteURI "http://a.b/c#f"
+  , TF.testCase "testAltFn17" $ False @=? isAbsoluteURI "c/d"
   ]
 
 testUriIsAbsolute :: String -> TF.Assertion
