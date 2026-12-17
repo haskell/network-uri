@@ -801,16 +801,11 @@ ts02str = "http://user:...@example.org:99/aaa/bbb?ccc#ddd/eee"
 ts03str = "http://user:pass@example.org:99/aaa/bbb?ccc#ddd/eee"
 ts04str = "http://user:...@example.org:99/aaa/bbb?ccc#ddd/eee"
 
-testShowURI01 = ""      @=? show nullURI
-testShowURI02 = ts02str @=? show ts02URI
-testShowURI03 = ts03str @=? uriToString id ts02URI ""
-testShowURI04 = ts04str @=? show ts04URI
-
 testShowURI = TF.testGroup "testShowURI"
-  [ TF.testCase "testShowURI01" testShowURI01
-  , TF.testCase "testShowURI02" testShowURI02
-  , TF.testCase "testShowURI03" testShowURI03
-  , TF.testCase "testShowURI04" testShowURI04
+  [ TF.testCase "testShowURI01" $ "" @=? show nullURI
+  , TF.testCase "testShowURI02" $ ts02str @=? show ts02URI
+  , TF.testCase "testShowURI03" $ ts03str @=? uriToString id ts02URI ""
+  , TF.testCase "testShowURI04" $ ts04str @=? show ts04URI
   ]
 
 
@@ -819,26 +814,6 @@ testShowURI = TF.testGroup "testShowURI"
 te01str = "http://example.org/az/09-_/.~:/?#[]@!$&'()*+,;="
 te02str = "http://example.org/a</b>/c%/d /e"
 te02esc = "http://example.org/a%3C/b%3E/c%25/d%20/e"
-
-testEscapeURIString01 =
-    te01str @=? escapeURIString isUnescapedInURI te01str
-
-testEscapeURIString02 =
-    te02esc @=? escapeURIString isUnescapedInURI te02str
-
-testEscapeURIString03 =
-    te01str @=? unEscapeString te01str
-
-testEscapeURIString04 =
-    te02str @=? unEscapeString te02esc
-
-testEscapeURIString05 =
-    "http%3A%2F%2Fexample.org%2Faz%2F09-_%2F.~%3A%2F%3F%23%5B%5D%40%21%24%26%27%28%29%2A%2B%2C%3B%3D" @=?
-    escapeURIString isUnescapedInURIComponent te01str
-
-testEscapeURIString06 =
-    "hello%C3%B8%C2%A9%E6%97%A5%E6%9C%AC" @=?
-    escapeURIString isUnescapedInURIComponent "helloø©日本"
 
 -- From report by Alexander Ivanov:
 -- should return " 䡥汬漬⁗潲汤", but returns "Hello, World" instead
@@ -875,12 +850,14 @@ propEscapeUnEscapeLoopHiChars c' =
         {-# NOINLINE escaped #-}
 
 testEscapeURIString = TF.testGroup "testEscapeURIString"
-  [ TF.testCase "testEscapeURIString01" testEscapeURIString01
-  , TF.testCase "testEscapeURIString02" testEscapeURIString02
-  , TF.testCase "testEscapeURIString03" testEscapeURIString03
-  , TF.testCase "testEscapeURIString04" testEscapeURIString04
-  , TF.testCase "testEscapeURIString05" testEscapeURIString05
-  , TF.testCase "testEscapeURIString06" testEscapeURIString06
+  [ TF.testCase "testEscapeURIString01" $ te01str @=? escapeURIString isUnescapedInURI te01str
+  , TF.testCase "testEscapeURIString02" $ te02esc @=? escapeURIString isUnescapedInURI te02str
+  , TF.testCase "testEscapeURIString03" $ te01str @=? unEscapeString te01str
+  , TF.testCase "testEscapeURIString04" $ te02str @=? unEscapeString te02esc
+  , TF.testCase "testEscapeURIString05" $ "http%3A%2F%2Fexample.org%2Faz%2F09-_%2F.~%3A%2F%3F%23%5B%5D%40%21%24%26%27%28%29%2A%2B%2C%3B%3D" @=?
+      escapeURIString isUnescapedInURIComponent te01str
+  , TF.testCase "testEscapeURIString06" $ "hello%C3%B8%C2%A9%E6%97%A5%E6%9C%AC" @=?
+      escapeURIString isUnescapedInURIComponent "helloø©日本"
   , TF.testCase "testUnescapeEscape01" testUnescapeEscape01
   , TF.testCase "testUnescapeEscape02" testUnescapeEscape02
   , TF.testProperty "propEscapeUnEscapeLoop" propEscapeUnEscapeLoop
@@ -907,29 +884,16 @@ tn06nrm = "file://y"
 tn07str = "file:x/..//y/"
 tn07nrm = "file:/y/"
 
-testNormalizeURIString01 =
-    tn01nrm @=? normalizeCase tn01str
-testNormalizeURIString02 =
-    tn02nrm @=? normalizeEscape tn02str
-testNormalizeURIString03 =
-    tn03nrm @=? normalizePathSegments tn03str
-testNormalizeURIString04 =
-    tn04nrm @=? (normalizeCase . normalizeEscape . normalizePathSegments) tn04str
-testNormalizeURIString05 =
-    tn04nrm @=? (normalizePathSegments . normalizeEscape . normalizeCase) tn04str
-testNormalizeURIString06 =
-    tn06nrm @=? normalizePathSegments tn06str
-testNormalizeURIString07 =
-    tn07nrm @=? normalizePathSegments tn07str
-
 testNormalizeURIString = TF.testGroup "testNormalizeURIString"
-  [ TF.testCase "testNormalizeURIString01" testNormalizeURIString01
-  , TF.testCase "testNormalizeURIString02" testNormalizeURIString02
-  , TF.testCase "testNormalizeURIString03" testNormalizeURIString03
-  , TF.testCase "testNormalizeURIString04" testNormalizeURIString04
-  , TF.testCase "testNormalizeURIString05" testNormalizeURIString05
-  , TF.testCase "testNormalizeURIString06" testNormalizeURIString06
-  , TF.testCase "testNormalizeURIString07" testNormalizeURIString07
+  [ TF.testCase "testNormalizeURIString01" $ tn01nrm @=? normalizeCase tn01str
+  , TF.testCase "testNormalizeURIString02" $ tn02nrm @=? normalizeEscape tn02str
+  , TF.testCase "testNormalizeURIString03" $ tn03nrm @=? normalizePathSegments tn03str
+  , TF.testCase "testNormalizeURIString04" $
+      tn04nrm @=? (normalizeCase . normalizeEscape . normalizePathSegments) tn04str
+  , TF.testCase "testNormalizeURIString05" $
+      tn04nrm @=? (normalizePathSegments . normalizeEscape . normalizeCase) tn04str
+  , TF.testCase "testNormalizeURIString06" $ tn06nrm @=? normalizePathSegments tn06str
+  , TF.testCase "testNormalizeURIString07" $ tn07nrm @=? normalizePathSegments tn07str
   ]
 
 -- Test strict vs non-strict relativeTo logic
