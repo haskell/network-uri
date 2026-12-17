@@ -235,11 +235,13 @@ testURIRefList =
   , TF.testCase "testURIRef120" $ testURIRef AbsId "http://192.168.0.1test.example.com/"
     -- URI with IPv(future) address
   , TF.testCase "testURIRef121" $ testURIRef AbsId "http://[v9.123.abc;456.def]/"
-  , TF.testCase "testURIRef122" $ testEq "v.future authority"
+  , TF.testCase "v.future authority" $
       (Just (URIAuth "" "[v9.123.abc;456.def]" ":42"))
+      @=?
       (maybe Nothing uriAuthority . parseURI $ "http://[v9.123.abc;456.def]:42/")
-  , TF.testCase "testURIRef122b" $ testEq "v.future authority: capitalization"
+  , TF.testCase "v.future authority: capitalization" $
       (Just (URIAuth "" "[V9.123.abc;456.def]" ":42"))
+      @=?
       (maybe Nothing uriAuthority . parseURI $ "http://[V9.123.abc;456.def]:42/")
     -- IRI test cases not currently supported
     -- URIs with non-ASCII characters (IRIs), are not supported by Network.URI, but
@@ -769,32 +771,32 @@ testNormalize13 = "foo:%3a%2f%3f%23%5b%5d%40" @=?
                   normalizeEscape "foo:%3a%2f%3f%23%5b%5d%40"
 
 --  Path segment normalization; cf. RFC2396bis section 6.2.2.4
-testNormalize21 = testEq "testNormalize21"
-                    "http://example/c"
+testNormalize21 = "http://example/c"
+                    @=?
                     (normalizePathSegments "http://example/a/b/../../c")
-testNormalize22 = testEq "testNormalize22"
-                    "http://example/a/"
+testNormalize22 = "http://example/a/"
+                    @=?
                     (normalizePathSegments "http://example/a/b/c/../../")
-testNormalize23 = testEq "testNormalize23"
-                    "http://example/a/b/c/"
+testNormalize23 = "http://example/a/b/c/"
+                    @=?
                     (normalizePathSegments "http://example/a/b/c/./")
-testNormalize24 = testEq "testNormalize24"
-                    "http://example/a/b/"
+testNormalize24 = "http://example/a/b/"
+                    @=?
                     (normalizePathSegments "http://example/a/b/c/.././")
-testNormalize25 = testEq "testNormalize25"
-                    "http://example/e"
+testNormalize25 = "http://example/e"
+                    @=?
                     (normalizePathSegments "http://example/a/b/c/d/../../../../e")
-testNormalize26 = testEq "testNormalize26"
-                    "http://example/e"
+testNormalize26 = "http://example/e"
+                    @=?
                     (normalizePathSegments "http://example/a/b/c/d/../.././../../e")
-testNormalize27 = testEq "testNormalize27"
-                    "http://example/e"
+testNormalize27 = "http://example/e"
+                    @=?
                     (normalizePathSegments "http://example/a/b/../.././../../e")
-testNormalize28 = testEq "testNormalize28"
-                    "foo:e"
+testNormalize28 = "foo:e"
+                    @=?
                     (normalizePathSegments "foo:a/b/../.././../../e")
-testNormalize29 = testEq "testNormalize29"
-                    "http://example..foo/"
+testNormalize29 = "http://example..foo/"
+                    @=?
                     (normalizePathSegments "http://example..foo/")
 
 testNormalize30 =
