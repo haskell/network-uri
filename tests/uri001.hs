@@ -49,7 +49,6 @@ import Data.Bits ((.&.), (.|.))
 import Data.Char (ord, chr)
 import Data.Maybe (fromJust, isJust, isNothing)
 import Data.List (intercalate)
-import System.IO (openFile, IOMode(WriteMode), hClose)
 import qualified Test.Tasty as TF
 import qualified Test.Tasty.HUnit as TF
 import Test.Tasty.HUnit ((@?=), (@=?))
@@ -1160,11 +1159,6 @@ allTests = TF.testGroup "all"
 
 main = TF.defaultMain allTests
 
--- runTestFile t = do
---     h <- openFile "a.tmp" WriteMode
---     _ <- runTestText (putTextToHandle h False) t
---     hClose h
--- tf = runTestFile
 
 -- Miscellaneous values for hand-testing/debugging in Hugs:
 
