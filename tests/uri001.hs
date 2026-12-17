@@ -377,352 +377,255 @@ testRelative label base uabs urel = sequence_
     testRelJoin  (label++"(abs)") base urel uabs
     ]
 
-testRelative01 = testRelative "testRelative01"
-                    "foo:xyz" "bar:abc" "bar:abc"
-testRelative02 = testRelative "testRelative02"
-                    "http://example/x/y/z" "http://example/x/abc" "../abc"
-testRelative03 = testRelative "testRelative03"
-                    "http://example2/x/y/z" "http://example/x/abc" "//example/x/abc"
-                    -- "http://example2/x/y/z" "http://example/x/abc" "http://example/x/abc"
-testRelative04 = testRelative "testRelative04"
-                    "http://ex/x/y/z" "http://ex/x/r" "../r"
-testRelative05 = testRelative "testRelative05"
-                    "http://ex/x/y/z" "http://ex/r" "/r"
-                    -- "http://ex/x/y/z" "http://ex/r" "../../r"
-testRelative06 = testRelative "testRelative06"
-                    "http://ex/x/y/z" "http://ex/x/y/q/r" "q/r"
-testRelative07 = testRelative "testRelative07"
-                    "http://ex/x/y" "http://ex/x/q/r#s" "q/r#s"
-testRelative08 = testRelative "testRelative08"
-                    "http://ex/x/y" "http://ex/x/q/r#s/t" "q/r#s/t"
-testRelative09 = testRelative "testRelative09"
-                    "http://ex/x/y" "ftp://ex/x/q/r" "ftp://ex/x/q/r"
-testRelative10 = testRelative "testRelative10"
-                    -- "http://ex/x/y" "http://ex/x/y" "y"
-                    "http://ex/x/y" "http://ex/x/y" ""
-testRelative11 = testRelative "testRelative11"
-                    -- "http://ex/x/y/" "http://ex/x/y/" "./"
-                    "http://ex/x/y/" "http://ex/x/y/" ""
-testRelative12 = testRelative "testRelative12"
-                    -- "http://ex/x/y/pdq" "http://ex/x/y/pdq" "pdq"
-                    "http://ex/x/y/pdq" "http://ex/x/y/pdq" ""
-testRelative13 = testRelative "testRelative13"
-                    "http://ex/x/y/" "http://ex/x/y/z/" "z/"
-testRelative14 = testRelative "testRelative14"
-                    -- "file:/swap/test/animal.rdf" "file:/swap/test/animal.rdf#Animal" "animal.rdf#Animal"
-                    "file:/swap/test/animal.rdf" "file:/swap/test/animal.rdf#Animal" "#Animal"
-testRelative15 = testRelative "testRelative15"
-                    "file:/e/x/y/z" "file:/e/x/abc" "../abc"
-testRelative16 = testRelative "testRelative16"
-                    "file:/example2/x/y/z" "file:/example/x/abc" "/example/x/abc"
-testRelative17 = testRelative "testRelative17"
-                    "file:/ex/x/y/z" "file:/ex/x/r" "../r"
-testRelative18 = testRelative "testRelative18"
-                    "file:/ex/x/y/z" "file:/r" "/r"
-testRelative19 = testRelative "testRelative19"
-                    "file:/ex/x/y" "file:/ex/x/q/r" "q/r"
-testRelative20 = testRelative "testRelative20"
-                    "file:/ex/x/y" "file:/ex/x/q/r#s" "q/r#s"
-testRelative21 = testRelative "testRelative21"
-                    "file:/ex/x/y" "file:/ex/x/q/r#" "q/r#"
-testRelative22 = testRelative "testRelative22"
-                    "file:/ex/x/y" "file:/ex/x/q/r#s/t" "q/r#s/t"
-testRelative23 = testRelative "testRelative23"
-                    "file:/ex/x/y" "ftp://ex/x/q/r" "ftp://ex/x/q/r"
-testRelative24 = testRelative "testRelative24"
-                    -- "file:/ex/x/y" "file:/ex/x/y" "y"
-                    "file:/ex/x/y" "file:/ex/x/y" ""
-testRelative25 = testRelative "testRelative25"
-                    -- "file:/ex/x/y/" "file:/ex/x/y/" "./"
-                    "file:/ex/x/y/" "file:/ex/x/y/" ""
-testRelative26 = testRelative "testRelative26"
-                    -- "file:/ex/x/y/pdq" "file:/ex/x/y/pdq" "pdq"
-                    "file:/ex/x/y/pdq" "file:/ex/x/y/pdq" ""
-testRelative27 = testRelative "testRelative27"
-                    "file:/ex/x/y/" "file:/ex/x/y/z/" "z/"
-testRelative28 = testRelative "testRelative28"
-                    "file:/devel/WWW/2000/10/swap/test/reluri-1.n3"
-                    "file://meetings.example.com/cal#m1" "//meetings.example.com/cal#m1"
-                    -- "file:/devel/WWW/2000/10/swap/test/reluri-1.n3"
-                    -- "file://meetings.example.com/cal#m1" "file://meetings.example.com/cal#m1"
-testRelative29 = testRelative "testRelative29"
-                    "file:/home/connolly/w3ccvs/WWW/2000/10/swap/test/reluri-1.n3"
-                    "file://meetings.example.com/cal#m1" "//meetings.example.com/cal#m1"
-                    -- "file:/home/connolly/w3ccvs/WWW/2000/10/swap/test/reluri-1.n3"
-                    -- "file://meetings.example.com/cal#m1" "file://meetings.example.com/cal#m1"
-testRelative30 = testRelative "testRelative30"
-                    "file:/some/dir/foo" "file:/some/dir/#blort" "./#blort"
-testRelative31 = testRelative "testRelative31"
-                    "file:/some/dir/foo" "file:/some/dir/#" "./#"
-testRelative32 = testRelative "testRelative32"
-                    "http://ex/x/y" "http://ex/x/q:r" "./q:r"
-                    -- see RFC2396bis, section 5       ^^
-testRelative33 = testRelative "testRelative33"
-                    "http://ex/x/y" "http://ex/x/p=q:r" "./p=q:r"
-                    -- "http://ex/x/y" "http://ex/x/p=q:r" "p=q:r"
-testRelative34 = testRelative "testRelative34"
-                    "http://ex/x/y?pp/qq" "http://ex/x/y?pp/rr" "?pp/rr"
-testRelative35 = testRelative "testRelative35"
-                    "http://ex/x/y?pp/qq" "http://ex/x/y/z" "y/z"
-testRelative36 = testRelative "testRelative36"
-                    "mailto:local"
-                    "mailto:local/qual@domain.org#frag"
-                    "local/qual@domain.org#frag"
-testRelative37 = testRelative "testRelative37"
-                    "mailto:local/qual1@domain1.org"
-                    "mailto:local/more/qual2@domain2.org#frag"
-                    "more/qual2@domain2.org#frag"
-testRelative38 = testRelative "testRelative38"
-                    "http://ex/x/z?q" "http://ex/x/y?q" "y?q"
-testRelative39 = testRelative "testRelative39"
-                    "http://ex?p" "http://ex/x/y?q" "/x/y?q"
-testRelative40 = testRelative "testRelative40"
-                    "foo:a/b" "foo:a/c/d" "c/d"
-testRelative41 = testRelative "testRelative41"
-                    "foo:a/b" "foo:/c/d" "/c/d"
-testRelative42 = testRelative "testRelative42"
-                    "foo:a/b?c#d" "foo:a/b?c" ""
-testRelative43 = testRelative "testRelative42"
-                    "foo:a" "foo:b/c" "b/c"
-testRelative44 = testRelative "testRelative44"
-                    "foo:/a/y/z" "foo:/a/b/c" "../b/c"
-testRelative45 = testRelJoin "testRelative45"
-                    "foo:a" "./b/c" "foo:b/c"
-testRelative46 = testRelJoin "testRelative46"
-                    "foo:a" "/./b/c" "foo:/b/c"
-testRelative47 = testRelJoin "testRelative47"
-                    "foo://a//b/c" "../../d" "foo://a/d"
-testRelative48 = testRelJoin "testRelative48"
-                    "foo:a" "." "foo:"
-testRelative49 = testRelJoin "testRelative49"
-                    "foo:a" ".." "foo:"
-
--- add escape tests
-testRelative50 = testRelative "testRelative50"
-                    "http://example/x/y%2Fz" "http://example/x/abc" "abc"
-testRelative51 = testRelative "testRelative51"
-                    "http://example/a/x/y/z" "http://example/a/x%2Fabc" "../../x%2Fabc"
-testRelative52 = testRelative "testRelative52"
-                    "http://example/a/x/y%2Fz" "http://example/a/x%2Fabc" "../x%2Fabc"
-testRelative53 = testRelative "testRelative53"
-                    "http://example/x%2Fy/z" "http://example/x%2Fy/abc" "abc"
-testRelative54 = testRelative "testRelative54"
-                    "http://ex/x/y" "http://ex/x/q%3Ar" "q%3Ar"
-testRelative55 = testRelative "testRelative55"
-                    "http://example/x/y%2Fz" "http://example/x%2Fabc" "/x%2Fabc"
--- Apparently, TimBL prefers the following way to 41, 42 above
--- cf. http://lists.w3.org/Archives/Public/uri/2003Feb/0028.html
--- He also notes that there may be different relative functions
--- that satisfy the basic equivalence axiom:
--- cf. http://lists.w3.org/Archives/Public/uri/2003Jan/0008.html
-testRelative56 = testRelative "testRelative56"
-                    "http://example/x/y/z" "http://example/x%2Fabc" "/x%2Fabc"
-testRelative57 = testRelative "testRelative57"
-                    "http://example/x/y%2Fz" "http://example/x%2Fabc" "/x%2Fabc"
-
--- Other oddball tests
-    -- Check segment normalization code:
-testRelative60 = testRelJoin "testRelative60"
-                    "ftp://example/x/y" "http://example/a/b/../../c" "http://example/c"
-testRelative61 = testRelJoin "testRelative61"
-                    "ftp://example/x/y" "http://example/a/b/c/../../" "http://example/a/"
-testRelative62 = testRelJoin "testRelative62"
-                    "ftp://example/x/y" "http://example/a/b/c/./" "http://example/a/b/c/"
-testRelative63 = testRelJoin "testRelative63"
-                    "ftp://example/x/y" "http://example/a/b/c/.././" "http://example/a/b/"
-testRelative64 = testRelJoin "testRelative64"
-                    "ftp://example/x/y" "http://example/a/b/c/d/../../../../e" "http://example/e"
-testRelative65 = testRelJoin "testRelative65"
-                    "ftp://example/x/y" "http://example/a/b/c/d/../.././../../e" "http://example/e"
-    -- Check handling of queries and fragments with non-relative paths
-testRelative70 = testRelative "testRelative70"
-                    "mailto:local1@domain1?query1" "mailto:local2@domain2"
-                    "local2@domain2"
-testRelative71 = testRelative "testRelative71"
-                    "mailto:local1@domain1" "mailto:local2@domain2?query2"
-                    "local2@domain2?query2"
-testRelative72 = testRelative "testRelative72"
-                    "mailto:local1@domain1?query1" "mailto:local2@domain2?query2"
-                    "local2@domain2?query2"
-testRelative73 = testRelative "testRelative73"
-                    "mailto:local@domain?query1" "mailto:local@domain?query2"
-                    "?query2"
-testRelative74 = testRelative "testRelative74"
-                    "mailto:?query1" "mailto:local@domain?query2"
-                    "local@domain?query2"
-testRelative75 = testRelative "testRelative75"
-                    "mailto:local@domain?query1" "mailto:local@domain?query2"
-                    "?query2"
-testRelative76 = testRelative "testRelative76"
-                    "foo:bar" "http://example/a/b?c/../d"  "http://example/a/b?c/../d"
-testRelative77 = testRelative "testRelative77"
-                    "foo:bar" "http://example/a/b#c/../d"  "http://example/a/b#c/../d"
-{- These (78-81) are some awkward test cases thrown up by a question on the URI list:
-     http://lists.w3.org/Archives/Public/uri/2005Jul/0013
-   Note that RFC 3986 discards path segments after the final '/' only when merging two
-   paths - otherwise the final segment in the base URI is maintained.  This leads to
-   difficulty in constructing a reversible relativeTo/relativeFrom pair of functions.
--}
-testRelative78 = testRelative "testRelative78"
-                    "http://www.example.com/data/limit/.." "http://www.example.com/data/limit/test.xml"
-                    "test.xml"
-testRelative79 = testRelative "testRelative79"
-                    "file:/some/dir/foo" "file:/some/dir/#blort" "./#blort"
-testRelative80 = testRelative "testRelative80"
-                    "file:/some/dir/foo" "file:/some/dir/#" "./#"
-testRelative81 = testRelative "testRelative81"
-                    "file:/some/dir/.." "file:/some/dir/#blort" "./#blort"
--- Without a path, the relative reference would keep the query of the base.
-testRelative82 = testRelative "testRelative82"
-                    "http://ex/x/y?q" "http://ex/x/y#f" "y#f"
-testRelative83 = testRelative "testRelative83"
-                    "http://ex/x/y?q" "http://ex/x/y" "y"
-testRelative84 = testRelative "testRelative84"
-                    "http://ex/x/?q" "http://ex/x/" "./"
-testRelative85 = testRelative "testRelative85"
-                    "http://ex/x:y?q" "http://ex/x:y" "./x:y"
-testRelative88 = testRelative "testRelative88"
-                    "http://ex?q" "http://ex" "//ex"
--- An empty path can't be written relative to the base path either.
-testRelative89 = testRelative "testRelative89"
-                    "http://ex/a/b" "http://ex" "//ex"
--- A relative path starting with an empty segment must not become absolute.
-testRelative86 = testRelative "testRelative86"
-                    "http://ex/x/index.html" "http://ex/x//y" ".//y"
-testRelative87 = testRelative "testRelative87"
-                    "http://ex/x/z" "http://ex/x//y/w" ".//y/w"
-
--- testRelative  base abs rel
--- testRelSplit  base abs rel
--- testRelJoin   base rel abs
-testRelative91 = testRelSplit "testRelative91"
-                    "http://example.org/base/uri" "http:this"
-                    "this"
-testRelative92 = testRelJoin "testRelative92"
-                    "http://example.org/base/uri" "http:this"
-                    "http:this"
-testRelative93 = testRelJoin "testRelative93"
-                    "http:base" "http:this"
-                    "http:this"
-testRelative94 = testRelJoin "testRelative94"
-                    "f:/a" ".//g"
-                    "f://g"
-testRelative95 = testRelJoin "testRelative95"
-                    "f://example.org/base/a" "b/c//d/e"
-                    "f://example.org/base/b/c//d/e"
-testRelative96 = testRelJoin "testRelative96"
-                    "mid:m@example.ord/c@example.org" "m2@example.ord/c2@example.org"
-                    "mid:m@example.ord/m2@example.ord/c2@example.org"
-testRelative97 = testRelJoin "testRelative97"
-                    "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/" "mini1.xml"
-                    "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/mini1.xml"
-testRelative98 = testRelative "testRelative98"
-                    "foo:a/y/z" "foo:a/b/c" "../b/c"
-testRelative99 = testRelJoin "testRelative99"
-                    "f:/a/" "..//g"
-                    "f://g"
-
-
 testRelativeSuite = TF.testGroup "Test Relative URIs" testRelativeList
 testRelativeList  =
-  [ TF.testCase "testRelative01" testRelative01
-  , TF.testCase "testRelative02" testRelative02
-  , TF.testCase "testRelative03" testRelative03
-  , TF.testCase "testRelative04" testRelative04
-  , TF.testCase "testRelative05" testRelative05
-  , TF.testCase "testRelative06" testRelative06
-  , TF.testCase "testRelative07" testRelative07
-  , TF.testCase "testRelative08" testRelative08
-  , TF.testCase "testRelative09" testRelative09
-  , TF.testCase "testRelative10" testRelative10
-  , TF.testCase "testRelative11" testRelative11
-  , TF.testCase "testRelative12" testRelative12
-  , TF.testCase "testRelative13" testRelative13
-  , TF.testCase "testRelative14" testRelative14
-  , TF.testCase "testRelative15" testRelative15
-  , TF.testCase "testRelative16" testRelative16
-  , TF.testCase "testRelative17" testRelative17
-  , TF.testCase "testRelative18" testRelative18
-  , TF.testCase "testRelative19" testRelative19
-  , TF.testCase "testRelative20" testRelative20
-  , TF.testCase "testRelative21" testRelative21
-  , TF.testCase "testRelative22" testRelative22
-  , TF.testCase "testRelative23" testRelative23
-  , TF.testCase "testRelative24" testRelative24
-  , TF.testCase "testRelative25" testRelative25
-  , TF.testCase "testRelative26" testRelative26
-  , TF.testCase "testRelative27" testRelative27
-  , TF.testCase "testRelative28" testRelative28
-  , TF.testCase "testRelative29" testRelative29
-  , TF.testCase "testRelative30" testRelative30
-  , TF.testCase "testRelative31" testRelative31
-  , TF.testCase "testRelative32" testRelative32
-  , TF.testCase "testRelative33" testRelative33
-  , TF.testCase "testRelative34" testRelative34
-  , TF.testCase "testRelative35" testRelative35
-  , TF.testCase "testRelative36" testRelative36
-  , TF.testCase "testRelative37" testRelative37
-  , TF.testCase "testRelative38" testRelative38
-  , TF.testCase "testRelative39" testRelative39
-  , TF.testCase "testRelative40" testRelative40
-  , TF.testCase "testRelative41" testRelative41
-  , TF.testCase "testRelative42" testRelative42
-  , TF.testCase "testRelative43" testRelative43
-  , TF.testCase "testRelative44" testRelative44
-  , TF.testCase "testRelative45" testRelative45
-  , TF.testCase "testRelative46" testRelative46
-  , TF.testCase "testRelative47" testRelative47
-  , TF.testCase "testRelative48" testRelative48
-  , TF.testCase "testRelative49" testRelative49
+  [ TF.testCase "testRelative01" $ testRelative "testRelative01"
+      "foo:xyz" "bar:abc" "bar:abc"
+  , TF.testCase "testRelative02" $ testRelative "testRelative02"
+      "http://example/x/y/z" "http://example/x/abc" "../abc"
+  , TF.testCase "testRelative03" $ testRelative "testRelative03"
+      "http://example2/x/y/z" "http://example/x/abc" "//example/x/abc"
+      -- "http://example2/x/y/z" "http://example/x/abc" "http://example/x/abc"
+  , TF.testCase "testRelative04" $ testRelative "testRelative04"
+      "http://ex/x/y/z" "http://ex/x/r" "../r"
+  , TF.testCase "testRelative05" $ testRelative "testRelative05"
+      "http://ex/x/y/z" "http://ex/r" "/r"
+      -- "http://ex/x/y/z" "http://ex/r" "../../r"
+  , TF.testCase "testRelative06" $ testRelative "testRelative06"
+      "http://ex/x/y/z" "http://ex/x/y/q/r" "q/r"
+  , TF.testCase "testRelative07" $ testRelative "testRelative07"
+      "http://ex/x/y" "http://ex/x/q/r#s" "q/r#s"
+  , TF.testCase "testRelative08" $ testRelative "testRelative08"
+      "http://ex/x/y" "http://ex/x/q/r#s/t" "q/r#s/t"
+  , TF.testCase "testRelative09" $ testRelative "testRelative09"
+      "http://ex/x/y" "ftp://ex/x/q/r" "ftp://ex/x/q/r"
+  , TF.testCase "testRelative10" $ testRelative "testRelative10"
+      -- "http://ex/x/y" "http://ex/x/y" "y"
+      "http://ex/x/y" "http://ex/x/y" ""
+  , TF.testCase "testRelative11" $ testRelative "testRelative11"
+      -- "http://ex/x/y/" "http://ex/x/y/" "./"
+      "http://ex/x/y/" "http://ex/x/y/" ""
+  , TF.testCase "testRelative12" $ testRelative "testRelative12"
+      -- "http://ex/x/y/pdq" "http://ex/x/y/pdq" "pdq"
+      "http://ex/x/y/pdq" "http://ex/x/y/pdq" ""
+  , TF.testCase "testRelative13" $ testRelative "testRelative13"
+      "http://ex/x/y/" "http://ex/x/y/z/" "z/"
+  , TF.testCase "testRelative14" $ testRelative "testRelative14"
+      -- "file:/swap/test/animal.rdf" "file:/swap/test/animal.rdf#Animal" "animal.rdf#Animal"
+      "file:/swap/test/animal.rdf" "file:/swap/test/animal.rdf#Animal" "#Animal"
+  , TF.testCase "testRelative15" $ testRelative "testRelative15"
+      "file:/e/x/y/z" "file:/e/x/abc" "../abc"
+  , TF.testCase "testRelative16" $ testRelative "testRelative16"
+      "file:/example2/x/y/z" "file:/example/x/abc" "/example/x/abc"
+  , TF.testCase "testRelative17" $ testRelative "testRelative17"
+      "file:/ex/x/y/z" "file:/ex/x/r" "../r"
+  , TF.testCase "testRelative18" $ testRelative "testRelative18"
+      "file:/ex/x/y/z" "file:/r" "/r"
+  , TF.testCase "testRelative19" $ testRelative "testRelative19"
+      "file:/ex/x/y" "file:/ex/x/q/r" "q/r"
+  , TF.testCase "testRelative20" $ testRelative "testRelative20"
+      "file:/ex/x/y" "file:/ex/x/q/r#s" "q/r#s"
+  , TF.testCase "testRelative21" $ testRelative "testRelative21"
+      "file:/ex/x/y" "file:/ex/x/q/r#" "q/r#"
+  , TF.testCase "testRelative22" $ testRelative "testRelative22"
+      "file:/ex/x/y" "file:/ex/x/q/r#s/t" "q/r#s/t"
+  , TF.testCase "testRelative23" $ testRelative "testRelative23"
+      "file:/ex/x/y" "ftp://ex/x/q/r" "ftp://ex/x/q/r"
+  , TF.testCase "testRelative24" $ testRelative "testRelative24"
+      -- "file:/ex/x/y" "file:/ex/x/y" "y"
+      "file:/ex/x/y" "file:/ex/x/y" ""
+  , TF.testCase "testRelative25" $ testRelative "testRelative25"
+      -- "file:/ex/x/y/" "file:/ex/x/y/" "./"
+      "file:/ex/x/y/" "file:/ex/x/y/" ""
+  , TF.testCase "testRelative26" $ testRelative "testRelative26"
+      -- "file:/ex/x/y/pdq" "file:/ex/x/y/pdq" "pdq"
+      "file:/ex/x/y/pdq" "file:/ex/x/y/pdq" ""
+  , TF.testCase "testRelative27" $ testRelative "testRelative27"
+      "file:/ex/x/y/" "file:/ex/x/y/z/" "z/"
+  , TF.testCase "testRelative28" $ testRelative "testRelative28"
+      "file:/devel/WWW/2000/10/swap/test/reluri-1.n3"
+      "file://meetings.example.com/cal#m1" "//meetings.example.com/cal#m1"
+      -- "file:/devel/WWW/2000/10/swap/test/reluri-1.n3"
+      -- "file://meetings.example.com/cal#m1" "file://meetings.example.com/cal#m1"
+  , TF.testCase "testRelative29" $ testRelative "testRelative29"
+      "file:/home/connolly/w3ccvs/WWW/2000/10/swap/test/reluri-1.n3"
+      "file://meetings.example.com/cal#m1" "//meetings.example.com/cal#m1"
+      -- "file:/home/connolly/w3ccvs/WWW/2000/10/swap/test/reluri-1.n3"
+      -- "file://meetings.example.com/cal#m1" "file://meetings.example.com/cal#m1"
+  , TF.testCase "testRelative30" $ testRelative "testRelative30"
+      "file:/some/dir/foo" "file:/some/dir/#blort" "./#blort"
+  , TF.testCase "testRelative31" $ testRelative "testRelative31"
+      "file:/some/dir/foo" "file:/some/dir/#" "./#"
+  , TF.testCase "testRelative32" $ testRelative "testRelative32"
+      "http://ex/x/y" "http://ex/x/q:r" "./q:r"
+      -- see RFC2396bis, section 5       ^^
+  , TF.testCase "testRelative33" $ testRelative "testRelative33"
+      "http://ex/x/y" "http://ex/x/p=q:r" "./p=q:r"
+      -- "http://ex/x/y" "http://ex/x/p=q:r" "p=q:r"
+  , TF.testCase "testRelative34" $ testRelative "testRelative34"
+      "http://ex/x/y?pp/qq" "http://ex/x/y?pp/rr" "?pp/rr"
+  , TF.testCase "testRelative35" $ testRelative "testRelative35"
+      "http://ex/x/y?pp/qq" "http://ex/x/y/z" "y/z"
+  , TF.testCase "testRelative36" $ testRelative "testRelative36"
+      "mailto:local"
+      "mailto:local/qual@domain.org#frag"
+      "local/qual@domain.org#frag"
+  , TF.testCase "testRelative37" $ testRelative "testRelative37"
+      "mailto:local/qual1@domain1.org"
+      "mailto:local/more/qual2@domain2.org#frag"
+      "more/qual2@domain2.org#frag"
+  , TF.testCase "testRelative38" $ testRelative "testRelative38"
+      "http://ex/x/z?q" "http://ex/x/y?q" "y?q"
+  , TF.testCase "testRelative39" $ testRelative "testRelative39"
+      "http://ex?p" "http://ex/x/y?q" "/x/y?q"
+  , TF.testCase "testRelative40" $ testRelative "testRelative40"
+      "foo:a/b" "foo:a/c/d" "c/d"
+  , TF.testCase "testRelative41" $ testRelative "testRelative41"
+      "foo:a/b" "foo:/c/d" "/c/d"
+  , TF.testCase "testRelative42" $ testRelative "testRelative42"
+      "foo:a/b?c#d" "foo:a/b?c" ""
+  , TF.testCase "testRelative43" $ testRelative "testRelative42"
+      "foo:a" "foo:b/c" "b/c"
+  , TF.testCase "testRelative44" $ testRelative "testRelative44"
+      "foo:/a/y/z" "foo:/a/b/c" "../b/c"
+  , TF.testCase "testRelative45" $ testRelJoin "testRelative45"
+      "foo:a" "./b/c" "foo:b/c"
+  , TF.testCase "testRelative46" $ testRelJoin "testRelative46"
+      "foo:a" "/./b/c" "foo:/b/c"
+  , TF.testCase "testRelative47" $ testRelJoin "testRelative47"
+      "foo://a//b/c" "../../d" "foo://a/d"
+  , TF.testCase "testRelative48" $ testRelJoin "testRelative48"
+      "foo:a" "." "foo:"
+  , TF.testCase "testRelative49" $ testRelJoin "testRelative49"
+      "foo:a" ".." "foo:"
     --
-  , TF.testCase "testRelative50" testRelative50
-  , TF.testCase "testRelative51" testRelative51
-  , TF.testCase "testRelative52" testRelative52
-  , TF.testCase "testRelative53" testRelative53
-  , TF.testCase "testRelative54" testRelative54
-  , TF.testCase "testRelative55" testRelative55
-  , TF.testCase "testRelative56" testRelative56
-  , TF.testCase "testRelative57" testRelative57
+    -- add escape tests
+  , TF.testCase "testRelative50" $ testRelative "testRelative50"
+      "http://example/x/y%2Fz" "http://example/x/abc" "abc"
+  , TF.testCase "testRelative51" $ testRelative "testRelative51"
+      "http://example/a/x/y/z" "http://example/a/x%2Fabc" "../../x%2Fabc"
+  , TF.testCase "testRelative52" $ testRelative "testRelative52"
+      "http://example/a/x/y%2Fz" "http://example/a/x%2Fabc" "../x%2Fabc"
+  , TF.testCase "testRelative53" $ testRelative "testRelative53"
+      "http://example/x%2Fy/z" "http://example/x%2Fy/abc" "abc"
+  , TF.testCase "testRelative54" $ testRelative "testRelative54"
+      "http://ex/x/y" "http://ex/x/q%3Ar" "q%3Ar"
+  , TF.testCase "testRelative55" $ testRelative "testRelative55"
+      "http://example/x/y%2Fz" "http://example/x%2Fabc" "/x%2Fabc"
+    -- Apparently, TimBL prefers the following way to 41, 42 above
+    -- cf. http://lists.w3.org/Archives/Public/uri/2003Feb/0028.html
+    -- He also notes that there may be different relative functions
+    -- that satisfy the basic equivalence axiom:
+    -- cf. http://lists.w3.org/Archives/Public/uri/2003Jan/0008.html
+  , TF.testCase "testRelative56" $ testRelative "testRelative56"
+      "http://example/x/y/z" "http://example/x%2Fabc" "/x%2Fabc"
+  , TF.testCase "testRelative57" $ testRelative "testRelative57"
+      "http://example/x/y%2Fz" "http://example/x%2Fabc" "/x%2Fabc"
     --
-  , TF.testCase "testRelative60" testRelative60
-  , TF.testCase "testRelative61" testRelative61
-  , TF.testCase "testRelative62" testRelative62
-  , TF.testCase "testRelative63" testRelative63
-  , TF.testCase "testRelative64" testRelative64
-  , TF.testCase "testRelative65" testRelative65
+    -- Other oddball tests
+    -- Check segment normalization code:
+  , TF.testCase "testRelative60" $ testRelJoin "testRelative60"
+      "ftp://example/x/y" "http://example/a/b/../../c" "http://example/c"
+  , TF.testCase "testRelative61" $ testRelJoin "testRelative61"
+      "ftp://example/x/y" "http://example/a/b/c/../../" "http://example/a/"
+  , TF.testCase "testRelative62" $ testRelJoin "testRelative62"
+      "ftp://example/x/y" "http://example/a/b/c/./" "http://example/a/b/c/"
+  , TF.testCase "testRelative63" $ testRelJoin "testRelative63"
+      "ftp://example/x/y" "http://example/a/b/c/.././" "http://example/a/b/"
+  , TF.testCase "testRelative64" $ testRelJoin "testRelative64"
+      "ftp://example/x/y" "http://example/a/b/c/d/../../../../e" "http://example/e"
+  , TF.testCase "testRelative65" $ testRelJoin "testRelative65"
+      "ftp://example/x/y" "http://example/a/b/c/d/../.././../../e" "http://example/e"
     --
-  , TF.testCase "testRelative70" testRelative70
-  , TF.testCase "testRelative71" testRelative71
-  , TF.testCase "testRelative72" testRelative72
-  , TF.testCase "testRelative73" testRelative73
-  , TF.testCase "testRelative74" testRelative74
-  , TF.testCase "testRelative75" testRelative75
-  , TF.testCase "testRelative76" testRelative76
-  , TF.testCase "testRelative77" testRelative77
+    -- Check handling of queries and fragments with non-relative paths
+  , TF.testCase "testRelative70" $ testRelative "testRelative70"
+      "mailto:local1@domain1?query1" "mailto:local2@domain2"
+      "local2@domain2"
+  , TF.testCase "testRelative71" $ testRelative "testRelative71"
+      "mailto:local1@domain1" "mailto:local2@domain2?query2"
+      "local2@domain2?query2"
+  , TF.testCase "testRelative72" $ testRelative "testRelative72"
+      "mailto:local1@domain1?query1" "mailto:local2@domain2?query2"
+      "local2@domain2?query2"
+  , TF.testCase "testRelative73" $ testRelative "testRelative73"
+      "mailto:local@domain?query1" "mailto:local@domain?query2"
+      "?query2"
+  , TF.testCase "testRelative74" $ testRelative "testRelative74"
+      "mailto:?query1" "mailto:local@domain?query2"
+      "local@domain?query2"
+  , TF.testCase "testRelative75" $ testRelative "testRelative75"
+      "mailto:local@domain?query1" "mailto:local@domain?query2"
+      "?query2"
+  , TF.testCase "testRelative76" $ testRelative "testRelative76"
+      "foo:bar" "http://example/a/b?c/../d"  "http://example/a/b?c/../d"
+  , TF.testCase "testRelative77" $ testRelative "testRelative77"
+      "foo:bar" "http://example/a/b#c/../d"  "http://example/a/b#c/../d"
   -- Awkward cases:
-  , TF.testCase "testRelative78" testRelative78
-  , TF.testCase "testRelative79" testRelative79
-  , TF.testCase "testRelative80" testRelative80
-  , TF.testCase "testRelative81" testRelative81
-  , TF.testCase "testRelative82" testRelative82
-  , TF.testCase "testRelative83" testRelative83
-  , TF.testCase "testRelative84" testRelative84
-  , TF.testCase "testRelative85" testRelative85
-  , TF.testCase "testRelative86" testRelative86
-  , TF.testCase "testRelative87" testRelative87
-  , TF.testCase "testRelative88" testRelative88
-  , TF.testCase "testRelative89" testRelative89
+    {- These (78-81) are some awkward test cases thrown up by a question on the URI list:
+         http://lists.w3.org/Archives/Public/uri/2005Jul/0013
+       Note that RFC 3986 discards path segments after the final '/' only when merging two
+       paths - otherwise the final segment in the base URI is maintained.  This leads to
+       difficulty in constructing a reversible relativeTo/relativeFrom pair of functions.
+    -}
+  , TF.testCase "testRelative78" $ testRelative "testRelative78"
+      "http://www.example.com/data/limit/.." "http://www.example.com/data/limit/test.xml"
+      "test.xml"
+  , TF.testCase "testRelative79" $ testRelative "testRelative79"
+      "file:/some/dir/foo" "file:/some/dir/#blort" "./#blort"
+  , TF.testCase "testRelative80" $ testRelative "testRelative80"
+      "file:/some/dir/foo" "file:/some/dir/#" "./#"
+  , TF.testCase "testRelative81" $ testRelative "testRelative81"
+      "file:/some/dir/.." "file:/some/dir/#blort" "./#blort"
+    -- Without a path, the relative reference would keep the query of the base.
+  , TF.testCase "testRelative82" $ testRelative "testRelative82"
+      "http://ex/x/y?q" "http://ex/x/y#f" "y#f"
+  , TF.testCase "testRelative83" $ testRelative "testRelative83"
+      "http://ex/x/y?q" "http://ex/x/y" "y"
+  , TF.testCase "testRelative84" $ testRelative "testRelative84"
+      "http://ex/x/?q" "http://ex/x/" "./"
+  , TF.testCase "testRelative85" $ testRelative "testRelative85"
+      "http://ex/x:y?q" "http://ex/x:y" "./x:y"
+    -- A relative path starting with an empty segment must not become absolute.
+  , TF.testCase "testRelative86" $ testRelative "testRelative86"
+      "http://ex/x/index.html" "http://ex/x//y" ".//y"
+  , TF.testCase "testRelative87" $ testRelative "testRelative87"
+      "http://ex/x/z" "http://ex/x//y/w" ".//y/w"
+  , TF.testCase "testRelative88" $ testRelative "testRelative88"
+      "http://ex?q" "http://ex" "//ex"
+    -- An empty path can't be written relative to the base path either.
+  , TF.testCase "testRelative89" $ testRelative "testRelative89"
+      "http://ex/a/b" "http://ex" "//ex"
     --
   -- , TF.testCase "testRelative90" testRelative90
-  , TF.testCase "testRelative91" testRelative91
-  , TF.testCase "testRelative92" testRelative92
-  , TF.testCase "testRelative93" testRelative93
-  , TF.testCase "testRelative94" testRelative94
-  , TF.testCase "testRelative95" testRelative95
-  , TF.testCase "testRelative96" testRelative96
-  , TF.testCase "testRelative97" testRelative97
-  , TF.testCase "testRelative98" testRelative98
-  , TF.testCase "testRelative99" testRelative99
+    -- testRelative  base abs rel
+    -- testRelSplit  base abs rel
+    -- testRelJoin   base rel abs
+  , TF.testCase "testRelative91" $ testRelSplit "testRelative91"
+      "http://example.org/base/uri" "http:this"
+      "this"
+  , TF.testCase "testRelative92" $ testRelJoin "testRelative92"
+      "http://example.org/base/uri" "http:this"
+      "http:this"
+  , TF.testCase "testRelative93" $ testRelJoin "testRelative93"
+      "http:base" "http:this"
+      "http:this"
+  , TF.testCase "testRelative94" $ testRelJoin "testRelative94"
+      "f:/a" ".//g"
+      "f://g"
+  , TF.testCase "testRelative95" $ testRelJoin "testRelative95"
+      "f://example.org/base/a" "b/c//d/e"
+      "f://example.org/base/b/c//d/e"
+  , TF.testCase "testRelative96" $ testRelJoin "testRelative96"
+      "mid:m@example.ord/c@example.org" "m2@example.ord/c2@example.org"
+      "mid:m@example.ord/m2@example.ord/c2@example.org"
+  , TF.testCase "testRelative97" $ testRelJoin "testRelative97"
+      "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/" "mini1.xml"
+      "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/mini1.xml"
+  , TF.testCase "testRelative98" $ testRelative "testRelative98"
+      "foo:a/y/z" "foo:a/b/c" "../b/c"
+  , TF.testCase "testRelative99" $ testRelJoin "testRelative99"
+      "f:/a/" "..//g"
+      "f://g"
   ]
 
 -- RFC2396 relative-to-absolute URI tests
@@ -1275,10 +1178,6 @@ main = TF.defaultMain allTests
 -- Miscellaneous values for hand-testing/debugging in Hugs:
 
 uref = testURIRefSuite
-tr01 = testRelative01
-tr02 = testRelative02
-tr03 = testRelative03
-tr04 = testRelative04
 rel  = testRelativeSuite
 rfc  = testRFC2396Suite
 oddb = testOddballSuite
