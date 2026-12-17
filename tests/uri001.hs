@@ -92,7 +92,7 @@ testURIRef t u = sequence_
 
 testURIRefComponents :: Maybe URI -> String -> TF.Assertion
 testURIRefComponents uv us =
-    uv @?= (parseURIReference us)
+    uv @=? (parseURIReference us)
 
 
 testURIRefSuite = TF.testGroup "Test URIrefs" testURIRefList
