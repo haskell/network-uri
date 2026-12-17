@@ -350,9 +350,9 @@ testComponentSuite = TF.testGroup "Test URIrefs"
 -- NOTE:  absoluteURI base (relativeRef base u) is always equivalent to u.
 -- cf. http://lists.w3.org/Archives/Public/uri/2003Jan/0008.html
 
-testRelSplit :: String -> String -> String -> String -> TF.Assertion
-testRelSplit label base uabs urel =
-    testEq label urel (mkrel puabs pubas)
+testRelSplit :: String -> String -> String -> TF.Assertion
+testRelSplit base uabs urel =
+    urel @=? (mkrel puabs pubas)
     where
         mkrel (Just u1) (Just u2) = show (u1 `relativeFrom` u2)
         mkrel Nothing   _         = "Invalid URI: "++urel
@@ -360,9 +360,9 @@ testRelSplit label base uabs urel =
         puabs = parseURIReference uabs
         pubas = parseURIReference base
 
-testRelJoin  :: String -> String -> String -> String -> TF.Assertion
-testRelJoin label base urel uabs =
-    testEq label uabs (mkabs purel pubas)
+testRelJoin  :: String -> String -> String -> TF.Assertion
+testRelJoin base urel uabs =
+    uabs @=? (mkabs purel pubas)
     where
         mkabs (Just u1) (Just u2) = show (u1 `relativeTo` u2)
         mkabs Nothing   _         = "Invalid URI: "++urel
@@ -373,8 +373,8 @@ testRelJoin label base urel uabs =
 testRelative :: String -> String -> String -> TF.Assertion
 testRelative base uabs urel = sequence_
     [
-    testRelSplit "relativeFrom" base uabs urel,
-    testRelJoin  "relativeTo" base urel uabs
+    testRelSplit base uabs urel,
+    testRelJoin base urel uabs
     ]
 
 testRelativeSuite = TF.testGroup "Test Relative URIs" testRelativeList
@@ -488,15 +488,15 @@ testRelativeList  =
       "foo:a" "foo:b/c" "b/c"
   , TF.testCase "testRelative44" $ testRelative
       "foo:/a/y/z" "foo:/a/b/c" "../b/c"
-  , TF.testCase "testRelative45" $ testRelJoin "testRelative45"
+  , TF.testCase "testRelative45" $ testRelJoin
       "foo:a" "./b/c" "foo:b/c"
-  , TF.testCase "testRelative46" $ testRelJoin "testRelative46"
+  , TF.testCase "testRelative46" $ testRelJoin
       "foo:a" "/./b/c" "foo:/b/c"
-  , TF.testCase "testRelative47" $ testRelJoin "testRelative47"
+  , TF.testCase "testRelative47" $ testRelJoin
       "foo://a//b/c" "../../d" "foo://a/d"
-  , TF.testCase "testRelative48" $ testRelJoin "testRelative48"
+  , TF.testCase "testRelative48" $ testRelJoin
       "foo:a" "." "foo:"
-  , TF.testCase "testRelative49" $ testRelJoin "testRelative49"
+  , TF.testCase "testRelative49" $ testRelJoin
       "foo:a" ".." "foo:"
     --
     -- add escape tests
@@ -524,17 +524,17 @@ testRelativeList  =
     --
     -- Other oddball tests
     -- Check segment normalization code:
-  , TF.testCase "testRelative60" $ testRelJoin "testRelative60"
+  , TF.testCase "testRelative60" $ testRelJoin
       "ftp://example/x/y" "http://example/a/b/../../c" "http://example/c"
-  , TF.testCase "testRelative61" $ testRelJoin "testRelative61"
+  , TF.testCase "testRelative61" $ testRelJoin
       "ftp://example/x/y" "http://example/a/b/c/../../" "http://example/a/"
-  , TF.testCase "testRelative62" $ testRelJoin "testRelative62"
+  , TF.testCase "testRelative62" $ testRelJoin
       "ftp://example/x/y" "http://example/a/b/c/./" "http://example/a/b/c/"
-  , TF.testCase "testRelative63" $ testRelJoin "testRelative63"
+  , TF.testCase "testRelative63" $ testRelJoin
       "ftp://example/x/y" "http://example/a/b/c/.././" "http://example/a/b/"
-  , TF.testCase "testRelative64" $ testRelJoin "testRelative64"
+  , TF.testCase "testRelative64" $ testRelJoin
       "ftp://example/x/y" "http://example/a/b/c/d/../../../../e" "http://example/e"
-  , TF.testCase "testRelative65" $ testRelJoin "testRelative65"
+  , TF.testCase "testRelative65" $ testRelJoin
       "ftp://example/x/y" "http://example/a/b/c/d/../.././../../e" "http://example/e"
     --
     -- Check handling of queries and fragments with non-relative paths
@@ -595,35 +595,30 @@ testRelativeList  =
     -- An empty path can't be written relative to the base path either.
   , TF.testCase "testRelative89" $ testRelative
       "http://ex/a/b" "http://ex" "//ex"
-    --
-  -- , TF.testCase "testRelative90" testRelative90
-    -- testRelative  base abs rel
-    -- testRelSplit  base abs rel
-    -- testRelJoin   base rel abs
-  , TF.testCase "testRelative91" $ testRelSplit "testRelative91"
+  , TF.testCase "testRelative91" $ testRelSplit
       "http://example.org/base/uri" "http:this"
       "this"
-  , TF.testCase "testRelative92" $ testRelJoin "testRelative92"
+  , TF.testCase "testRelative92" $ testRelJoin
       "http://example.org/base/uri" "http:this"
       "http:this"
-  , TF.testCase "testRelative93" $ testRelJoin "testRelative93"
+  , TF.testCase "testRelative93" $ testRelJoin
       "http:base" "http:this"
       "http:this"
-  , TF.testCase "testRelative94" $ testRelJoin "testRelative94"
+  , TF.testCase "testRelative94" $ testRelJoin
       "f:/a" ".//g"
       "f://g"
-  , TF.testCase "testRelative95" $ testRelJoin "testRelative95"
+  , TF.testCase "testRelative95" $ testRelJoin
       "f://example.org/base/a" "b/c//d/e"
       "f://example.org/base/b/c//d/e"
-  , TF.testCase "testRelative96" $ testRelJoin "testRelative96"
+  , TF.testCase "testRelative96" $ testRelJoin
       "mid:m@example.ord/c@example.org" "m2@example.ord/c2@example.org"
       "mid:m@example.ord/m2@example.ord/c2@example.org"
-  , TF.testCase "testRelative97" $ testRelJoin "testRelative97"
+  , TF.testCase "testRelative97" $ testRelJoin
       "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/" "mini1.xml"
       "file:///C:/DEV/Haskell/lib/HXmlToolbox-3.01/examples/mini1.xml"
   , TF.testCase "testRelative98" $ testRelative
       "foo:a/y/z" "foo:a/b/c" "../b/c"
-  , TF.testCase "testRelative99" $ testRelJoin "testRelative99"
+  , TF.testCase "testRelative99" $ testRelJoin
       "f:/a/" "..//g"
       "f://g"
   ]
@@ -635,105 +630,105 @@ rfcbase  = "http://a/b/c/d;p?q"
 testRFC2396Suite = TF.testGroup "Test RFC2396 examples" testRFC2396List
 testRFC2396List  =
     -- normal cases, RFC2396bis 5.4.1
-  [ TF.testCase "testRFC01" $ testRelJoin "testRFC01" rfcbase "g:h" "g:h"
-  , TF.testCase "testRFC02" $ testRelJoin "testRFC02" rfcbase "g" "http://a/b/c/g"
-  , TF.testCase "testRFC03" $ testRelJoin "testRFC03" rfcbase "./g" "http://a/b/c/g"
-  , TF.testCase "testRFC04" $ testRelJoin "testRFC04" rfcbase "g/" "http://a/b/c/g/"
-  , TF.testCase "testRFC05" $ testRelJoin "testRFC05" rfcbase "/g" "http://a/g"
-  , TF.testCase "testRFC06" $ testRelJoin "testRFC06" rfcbase "//g" "http://g"
-  , TF.testCase "testRFC07" $ testRelJoin "testRFC07" rfcbase "?y" "http://a/b/c/d;p?y"
-  , TF.testCase "testRFC08" $ testRelJoin "testRFC08" rfcbase "g?y" "http://a/b/c/g?y"
-  , TF.testCase "testRFC09" $ testRelJoin "testRFC09" rfcbase "?q#s" "http://a/b/c/d;p?q#s"
-  , TF.testCase "testRFC10" $ testRelJoin "testRFC11" rfcbase "g#s" "http://a/b/c/g#s"
-  , TF.testCase "testRFC11" $ testRelJoin "testRFC12" rfcbase "g?y#s" "http://a/b/c/g?y#s"
-  , TF.testCase "testRFC12" $ testRelJoin "testRFC13" rfcbase ";x" "http://a/b/c/;x"
-  , TF.testCase "testRFC13" $ testRelJoin "testRFC14" rfcbase "g;x" "http://a/b/c/g;x"
-  , TF.testCase "testRFC14" $ testRelJoin "testRFC15" rfcbase "g;x?y#s" "http://a/b/c/g;x?y#s"
-  , TF.testCase "testRFC15" $ testRelJoin "testRFC17" rfcbase "." "http://a/b/c/"
-  , TF.testCase "testRFC16" $ testRelJoin "testRFC18" rfcbase "./" "http://a/b/c/"
-  , TF.testCase "testRFC17" $ testRelJoin "testRFC19" rfcbase ".." "http://a/b/"
-  , TF.testCase "testRFC18" $ testRelJoin "testRFC20" rfcbase "../" "http://a/b/"
-  , TF.testCase "testRFC19" $ testRelJoin "testRFC21" rfcbase "../g" "http://a/b/g"
-  , TF.testCase "testRFC20" $ testRelJoin "testRFC22" rfcbase "../.." "http://a/"
-  , TF.testCase "testRFC21" $ testRelJoin "testRFC23" rfcbase "../../" "http://a/"
-  , TF.testCase "testRFC22" $ testRelJoin "testRFC24" rfcbase "../../g" "http://a/g"
-  , TF.testCase "testRFC23" $ testRelJoin "testRFC10" rfcbase "#s" "http://a/b/c/d;p?q#s"
-  , TF.testCase "testRFC24" $ testRelJoin "testRFC16" rfcbase "" "http://a/b/c/d;p?q"
+  [ TF.testCase "testRFC01" $ testRelJoin rfcbase "g:h" "g:h"
+  , TF.testCase "testRFC02" $ testRelJoin rfcbase "g" "http://a/b/c/g"
+  , TF.testCase "testRFC03" $ testRelJoin rfcbase "./g" "http://a/b/c/g"
+  , TF.testCase "testRFC04" $ testRelJoin rfcbase "g/" "http://a/b/c/g/"
+  , TF.testCase "testRFC05" $ testRelJoin rfcbase "/g" "http://a/g"
+  , TF.testCase "testRFC06" $ testRelJoin rfcbase "//g" "http://g"
+  , TF.testCase "testRFC07" $ testRelJoin rfcbase "?y" "http://a/b/c/d;p?y"
+  , TF.testCase "testRFC08" $ testRelJoin rfcbase "g?y" "http://a/b/c/g?y"
+  , TF.testCase "testRFC09" $ testRelJoin rfcbase "?q#s" "http://a/b/c/d;p?q#s"
+  , TF.testCase "testRFC10" $ testRelJoin rfcbase "g#s" "http://a/b/c/g#s"
+  , TF.testCase "testRFC11" $ testRelJoin rfcbase "g?y#s" "http://a/b/c/g?y#s"
+  , TF.testCase "testRFC12" $ testRelJoin rfcbase ";x" "http://a/b/c/;x"
+  , TF.testCase "testRFC13" $ testRelJoin rfcbase "g;x" "http://a/b/c/g;x"
+  , TF.testCase "testRFC14" $ testRelJoin rfcbase "g;x?y#s" "http://a/b/c/g;x?y#s"
+  , TF.testCase "testRFC15" $ testRelJoin rfcbase "." "http://a/b/c/"
+  , TF.testCase "testRFC16" $ testRelJoin rfcbase "./" "http://a/b/c/"
+  , TF.testCase "testRFC17" $ testRelJoin rfcbase ".." "http://a/b/"
+  , TF.testCase "testRFC18" $ testRelJoin rfcbase "../" "http://a/b/"
+  , TF.testCase "testRFC19" $ testRelJoin rfcbase "../g" "http://a/b/g"
+  , TF.testCase "testRFC20" $ testRelJoin rfcbase "../.." "http://a/"
+  , TF.testCase "testRFC21" $ testRelJoin rfcbase "../../" "http://a/"
+  , TF.testCase "testRFC22" $ testRelJoin rfcbase "../../g" "http://a/g"
+  , TF.testCase "testRFC23" $ testRelJoin rfcbase "#s" "http://a/b/c/d;p?q#s"
+  , TF.testCase "testRFC24" $ testRelJoin rfcbase "" "http://a/b/c/d;p?q"
     -- testRFC30,
     -- abnormal cases, RFC2396bis 5.4.2
-  , TF.testCase "testRFC31" $ testRelJoin "testRFC31" rfcbase "?q" rfcbase
-  , TF.testCase "testRFC32" $ testRelJoin "testRFC32" rfcbase "../../../g" "http://a/g"
-  , TF.testCase "testRFC33" $ testRelJoin "testRFC33" rfcbase "../../../../g" "http://a/g"
-  , TF.testCase "testRFC34" $ testRelJoin "testRFC34" rfcbase "/./g" "http://a/g"
-  , TF.testCase "testRFC35" $ testRelJoin "testRFC35" rfcbase "/../g" "http://a/g"
-  , TF.testCase "testRFC36" $ testRelJoin "testRFC36" rfcbase "g." "http://a/b/c/g."
-  , TF.testCase "testRFC37" $ testRelJoin "testRFC37" rfcbase ".g" "http://a/b/c/.g"
-  , TF.testCase "testRFC38" $ testRelJoin "testRFC38" rfcbase "g.." "http://a/b/c/g.."
-  , TF.testCase "testRFC39" $ testRelJoin "testRFC39" rfcbase "..g" "http://a/b/c/..g"
-  , TF.testCase "testRFC40" $ testRelJoin "testRFC40" rfcbase "./../g" "http://a/b/g"
-  , TF.testCase "testRFC41" $ testRelJoin "testRFC41" rfcbase "./g/." "http://a/b/c/g/"
-  , TF.testCase "testRFC42" $ testRelJoin "testRFC42" rfcbase "g/./h" "http://a/b/c/g/h"
-  , TF.testCase "testRFC43" $ testRelJoin "testRFC43" rfcbase "g/../h" "http://a/b/c/h"
-  , TF.testCase "testRFC44" $ testRelJoin "testRFC44" rfcbase "g;x=1/./y" "http://a/b/c/g;x=1/y"
-  , TF.testCase "testRFC45" $ testRelJoin "testRFC45" rfcbase "g;x=1/../y" "http://a/b/c/y"
-  , TF.testCase "testRFC46" $ testRelJoin "testRFC46" rfcbase "g?y/./x" "http://a/b/c/g?y/./x"
-  , TF.testCase "testRFC47" $ testRelJoin "testRFC47" rfcbase "g?y/../x" "http://a/b/c/g?y/../x"
-  , TF.testCase "testRFC48" $ testRelJoin "testRFC48" rfcbase "g#s/./x" "http://a/b/c/g#s/./x"
-  , TF.testCase "testRFC49" $ testRelJoin "testRFC49" rfcbase "g#s/../x" "http://a/b/c/g#s/../x"
-  , TF.testCase "testRFC50" $ testRelJoin "testRFC50" rfcbase "http:x" "http:x"
+  , TF.testCase "testRFC31" $ testRelJoin rfcbase "?q" rfcbase
+  , TF.testCase "testRFC32" $ testRelJoin rfcbase "../../../g" "http://a/g"
+  , TF.testCase "testRFC33" $ testRelJoin rfcbase "../../../../g" "http://a/g"
+  , TF.testCase "testRFC34" $ testRelJoin rfcbase "/./g" "http://a/g"
+  , TF.testCase "testRFC35" $ testRelJoin rfcbase "/../g" "http://a/g"
+  , TF.testCase "testRFC36" $ testRelJoin rfcbase "g." "http://a/b/c/g."
+  , TF.testCase "testRFC37" $ testRelJoin rfcbase ".g" "http://a/b/c/.g"
+  , TF.testCase "testRFC38" $ testRelJoin rfcbase "g.." "http://a/b/c/g.."
+  , TF.testCase "testRFC39" $ testRelJoin rfcbase "..g" "http://a/b/c/..g"
+  , TF.testCase "testRFC40" $ testRelJoin rfcbase "./../g" "http://a/b/g"
+  , TF.testCase "testRFC41" $ testRelJoin rfcbase "./g/." "http://a/b/c/g/"
+  , TF.testCase "testRFC42" $ testRelJoin rfcbase "g/./h" "http://a/b/c/g/h"
+  , TF.testCase "testRFC43" $ testRelJoin rfcbase "g/../h" "http://a/b/c/h"
+  , TF.testCase "testRFC44" $ testRelJoin rfcbase "g;x=1/./y" "http://a/b/c/g;x=1/y"
+  , TF.testCase "testRFC45" $ testRelJoin rfcbase "g;x=1/../y" "http://a/b/c/y"
+  , TF.testCase "testRFC46" $ testRelJoin rfcbase "g?y/./x" "http://a/b/c/g?y/./x"
+  , TF.testCase "testRFC47" $ testRelJoin rfcbase "g?y/../x" "http://a/b/c/g?y/../x"
+  , TF.testCase "testRFC48" $ testRelJoin rfcbase "g#s/./x" "http://a/b/c/g#s/./x"
+  , TF.testCase "testRFC49" $ testRelJoin rfcbase "g#s/../x" "http://a/b/c/g#s/../x"
+  , TF.testCase "testRFC50" $ testRelJoin rfcbase "http:x" "http:x"
     --
     -- Null path tests
     -- See RFC2396bis, section 5.2,
     -- "If the base URI's path component is the empty string, then a single
     --  slash character is copied to the buffer"
   , TF.testCase "testRFC60" $ testRelative "http://ex"     "http://ex/x/y?q" "/x/y?q"
-  , TF.testCase "testRFC61" $ testRelJoin  "testRFC61" "http://ex"     "x/y?q"           "http://ex/x/y?q"
+  , TF.testCase "testRFC61" $ testRelJoin "http://ex"     "x/y?q"           "http://ex/x/y?q"
   , TF.testCase "testRFC62" $ testRelative "http://ex?p"   "http://ex/x/y?q" "/x/y?q"
-  , TF.testCase "testRFC63" $ testRelJoin  "testRFC63" "http://ex?p"   "x/y?q"           "http://ex/x/y?q"
+  , TF.testCase "testRFC63" $ testRelJoin "http://ex?p"   "x/y?q"           "http://ex/x/y?q"
   , TF.testCase "testRFC64" $ testRelative "http://ex#f"   "http://ex/x/y?q" "/x/y?q"
-  , TF.testCase "testRFC65" $ testRelJoin  "testRFC65" "http://ex#f"   "x/y?q"           "http://ex/x/y?q"
+  , TF.testCase "testRFC65" $ testRelJoin "http://ex#f"   "x/y?q"           "http://ex/x/y?q"
   , TF.testCase "testRFC66" $ testRelative "http://ex?p"   "http://ex/x/y#g" "/x/y#g"
-  , TF.testCase "testRFC67" $ testRelJoin  "testRFC67" "http://ex?p"   "x/y#g"           "http://ex/x/y#g"
+  , TF.testCase "testRFC67" $ testRelJoin "http://ex?p"   "x/y#g"           "http://ex/x/y#g"
   , TF.testCase "testRFC68" $ testRelative "http://ex"     "http://ex/"      "/"
-  , TF.testCase "testRFC69" $ testRelJoin  "testRFC69" "http://ex"     "./"              "http://ex/"
+  , TF.testCase "testRFC69" $ testRelJoin "http://ex"     "./"              "http://ex/"
   , TF.testCase "testRFC70" $ testRelative "http://ex"     "http://ex/a/b"   "/a/b"
   , TF.testCase "testRFC71" $ testRelative "http://ex/a/b" "http://ex"      "//ex"
   ]
 
 -- And some other oddballs:
 mailbase = "mailto:local/option@domain.org?notaquery#frag"
-testMail01 = testRelJoin "testMail01"
+testMail01 = testRelJoin
             mailbase "more@domain"
             "mailto:local/more@domain"
-testMail02 = testRelJoin "testMail02"
+testMail02 = testRelJoin
             mailbase "#newfrag"
             "mailto:local/option@domain.org?notaquery#newfrag"
-testMail03 = testRelJoin "testMail03"
+testMail03 = testRelJoin
             mailbase "l1/q1@domain"
             "mailto:local/l1/q1@domain"
 
-testMail11 = testRelJoin "testMail11"
+testMail11 = testRelJoin
              "mailto:local1@domain1?query1" "mailto:local2@domain2"
              "mailto:local2@domain2"
-testMail12 = testRelJoin "testMail12"
+testMail12 = testRelJoin
              "mailto:local1@domain1" "mailto:local2@domain2?query2"
              "mailto:local2@domain2?query2"
-testMail13 = testRelJoin "testMail13"
+testMail13 = testRelJoin
              "mailto:local1@domain1?query1" "mailto:local2@domain2?query2"
              "mailto:local2@domain2?query2"
-testMail14 = testRelJoin "testMail14"
+testMail14 = testRelJoin
              "mailto:local@domain?query1" "mailto:local@domain?query2"
              "mailto:local@domain?query2"
-testMail15 = testRelJoin "testMail15"
+testMail15 = testRelJoin
              "mailto:?query1" "mailto:local@domain?query2"
              "mailto:local@domain?query2"
-testMail16 = testRelJoin "testMail16"
+testMail16 = testRelJoin
              "mailto:local@domain?query1" "?query2"
              "mailto:local@domain?query2"
-testInfo17 = testRelJoin "testInfo17"
+testInfo17 = testRelJoin
              "info:name/1234/../567" "name/9876/../543"
              "info:name/name/543"
-testInfo18 = testRelJoin "testInfo18"
+testInfo18 = testRelJoin
              "info:/name/1234/../567" "name/9876/../543"
              "info:/name/name/543"
 
